@@ -1,0 +1,98 @@
+--- a/include/paradox.h
++++ b/include/paradox.h
+@@ -5,6 +5,7 @@
+ #define PX_USE_ICONV 1
+ 
+ #include <stdio.h>
++#include <sys/types.h>
+ #if PX_USE_RECODE
+ #include <recode.h>
+ #else
+@@ -155,10 +156,10 @@
+ 		GsfOutput *gsfout;
+ #endif
+ 	} s;
+-	size_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxdoc_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxdoc_t *p, pxstream_t *stream);
+-	size_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ };
+ 
+ struct px_doc {
+@@ -203,10 +204,10 @@
+ 	void  (*free)(pxdoc_t *p, void *mem);
+ 
+ 	/* input stream functions */
+-	size_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxdoc_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxdoc_t *p, pxstream_t *stream);
+-	size_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 
+ 	char *targetencoding;
+ 	char *inputencoding;
+@@ -253,10 +254,10 @@
+ 	int subblockfree;
+ 	int subblockblobcount;
+ 	/* input stream functions */
+-	size_t (*read)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxblob_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxblob_t *p, pxstream_t *stream);
+-	size_t (*write)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	/* Cache for the last read block */
+ 	pxblockcache_t blockcache;
+ 	/* Index of all blocks in the blob file */
+--- a/include/paradox.h.in
++++ b/include/paradox.h.in
+@@ -5,6 +5,7 @@
+ #define PX_USE_ICONV @PX_HAVE_ICONV@
+ 
+ #include <stdio.h>
++#include <sys/types.h>
+ #if PX_USE_RECODE
+ #include <recode.h>
+ #else
+@@ -155,10 +156,10 @@
+ 		GsfOutput *gsfout;
+ #endif
+ 	} s;
+-	size_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxdoc_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxdoc_t *p, pxstream_t *stream);
+-	size_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ };
+ 
+ struct px_doc {
+@@ -203,10 +204,10 @@
+ 	void  (*free)(pxdoc_t *p, void *mem);
+ 
+ 	/* input stream functions */
+-	size_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxdoc_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxdoc_t *p, pxstream_t *stream);
+-	size_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxdoc_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 
+ 	char *targetencoding;
+ 	char *inputencoding;
+@@ -253,10 +254,10 @@
+ 	int subblockfree;
+ 	int subblockblobcount;
+ 	/* input stream functions */
+-	size_t (*read)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*read)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	int (*seek)(pxblob_t *p, pxstream_t *stream, long offset, int whence);
+ 	long (*tell)(pxblob_t *p, pxstream_t *stream);
+-	size_t (*write)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
++	ssize_t (*write)(pxblob_t *p, pxstream_t *stream, size_t numbytes, void *buffer);
+ 	/* Cache for the last read block */
+ 	pxblockcache_t blockcache;
+ 	/* Index of all blocks in the blob file */

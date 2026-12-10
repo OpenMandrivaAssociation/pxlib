@@ -10,6 +10,7 @@ License:	GPLv2
 Group:		System/Libraries
 Url:		https://pxlib.sourceforge.net/
 Source0:	http://prdownloads.sourceforge.net/pxlib/%{name}-%{version}.tar.gz
+Patch0:		pxlib-0.6.8-ssize_t.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -51,6 +52,7 @@ functions like to open a DB file, read its header and read every single record.
 
 %prep
 %setup -q
+%autopatch -p1
 
 %build
 export CPPFLAGS=`pkg-config --cflags glib-2.0`
