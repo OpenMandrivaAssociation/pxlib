@@ -53,6 +53,8 @@ functions like to open a DB file, read its header and read every single record.
 %prep
 %setup -q
 %autopatch -p1
+# The build chroot iconv has no ISO-8859-1, so msgfmt cannot read these catalogs.
+perl -MEncode -e 'for my $f (qw(po/de.po po/es.po)) { open my $in, "<:raw", $f or die $!; my $s = decode("ISO-8859-1", do { local $/; <$in> }); close $in; $s =~ s/charset=ISO-8859-1/charset=UTF-8/; open my $out, ">:raw", $f or die $!; print $out encode("UTF-8", $s); }'
 
 %build
 export CPPFLAGS=`pkg-config --cflags glib-2.0`
